@@ -1,0 +1,85 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-white">Database Statistics</h2>
+
+    <div class="row text-center">
+        <!-- First Row -->
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Number of Players</h5>
+                    <p class="card-text">{{ count }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Number of Tournaments Held</h5>
+                    <p class="card-text">{{ tourn_sum }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Average Number of Wins</h5>
+                    <p class="card-text">{{ avg_win }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row text-center">
+        <!-- Second Row -->
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Player with Most Wins</h5>
+                    <p class="card-text">{{ most_wins[0] }} with {{ most_wins[1] }} wins</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Number 1 Player</h5>
+                    <p class="card-text">{{ max_points[0] }} with {{ max_points[1] }} points</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Player with Least Losses</h5>
+                    <p class="card-text">{{ least_loss[0] }} with {{ least_loss[1] }} losses</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    }
+
+    .card {
+        border-radius: 0.5rem;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        color: #0083b0;
+    }
+
+    .card-text {
+        font-size: 1.1rem;
+        color: #333;
+    }
+</style>
+{% endblock %}
+
+

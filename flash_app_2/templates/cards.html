@@ -1,0 +1,148 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-white">All Cards</h2>
+
+    <!-- Card Search Bar -->
+    <form class="d-flex justify-content-center mb-4" action="{{ url_for('show_all_cards') }}" method="GET">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search Card Name" aria-label="Search" value="{{ request.args.get('search', '') }}">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+    </form>
+
+    <div class="row">
+        {% if cards %}
+        {% for card in cards %}
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 rounded shadow-lg" onclick="toggleCardDetails(this)">
+                <div class="card-body">
+                    <h5 class="card-title text-center">
+                        {{ card['Card Rarity'] }} {{ card['Card Name'] }}
+                    </h5>
+                    
+                    <!-- OVR (Overall Rating) in the center -->
+                    <h6 class="text-center mb-4" style="font-size: 1.25rem; font-weight: bold;">OVR: {{ card['OVR'] }}</h6>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <div class="text-left">
+                            <p><strong>SKI:</strong> {{ card['SKI'] }}</p>
+                            <p><strong>AGI:</strong> {{ card['AGI'] }}</p>
+                            <p><strong>TOU:</strong> {{ card['TOU'] }}</p>
+                        </div>
+                        <div class="text-right">
+                            <p><strong>POW:</strong> {{ card['POW'] }}</p>
+                            <p><strong>GMS:</strong> {{ card['GMS'] }}</p>
+                            <p><strong>REC:</strong> {{ card['REC'] }}</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- The image should be initially hidden -->
+                <img src="{{ url_for('static', filename='Card_images/' + card['Card Rarity'] + card['Card Name']|lower + '.png') }}" class="card-img-top" alt="{{ card['Card Name'] }}" style="display: none;">
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <div class="col-12">
+            <p class="text-center text-white">No card found</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    }
+
+    .card {
+        background-color: rgba(240, 240, 240, 0.1);
+        color: #ffffff;
+        border-radius: 1px;
+        border: none;
+        cursor: pointer; /* Indicate that the card is clickable */
+        position: relative; /* Ensure that absolute positioning works for the image */
+        overflow: hidden; /* Ensure no overflow of image */
+        height: 220px; /* Fixed height for card, adjust as needed */
+    }
+
+    .card:hover {
+    background-color: rgba(255, 255, 255, 0.15); /* Transparent white highlight */
+    transform: scale(1.05); /* Slightly enlarge the card on hover */
+    }
+
+    .card-img-top {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%); /* Center the image */
+        width: 50%; /* Adjust width as needed */
+        height: auto; /* Maintain aspect ratio */
+        object-fit: cover; /* Ensure the image covers the area */
+        display: none; /* Hide by default */
+        z-index: 1; /* Ensure it is on top of the card body */
+    }
+
+    .card-body {
+        padding: 1.5rem;
+        position: relative; /* Ensure it is below the image */
+        z-index: 0; /* Ensure it is below the image */
+        background-color: rgba(240, 240, 240, 0); /* Slightly transparent background */
+        transition: background-color 0.3s ease; /* Smooth transition for background color change */
+    }
+
+    .card.show-image .card-body {
+        background-color: rgba(240, 240, 240, 0); /* Make background transparent when image is shown */
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .card-body p {
+        font-size: 1rem;
+        margin: 0;
+    }
+
+    .btn-outline-light {
+        color: white;
+        border-color: white;
+    }
+
+    .btn-outline-light:hover {
+        background-color: white;
+        color: #0083b0;
+    }
+
+    .text-center {
+        font-size: 1.25rem;
+        font-weight: bold;
+    }
+
+    /* Make sure the images are the same size and smaller when clicked */
+    .card.show-image .card-img-top {
+        display: block; /* Show image when clicked */
+        height: 220px; /* Adjust height as needed */
+        width: auto; /* Maintain aspect ratio */
+    }
+</style>
+
+<script>
+    function toggleCardDetails(cardElement) {
+        const img = cardElement.querySelector('.card-img-top');
+        const details = cardElement.querySelector('.card-body');
+
+        if (img.style.display === 'none') {
+            img.style.display = 'block';
+            details.style.display = 'none';
+            cardElement.classList.add('show-image');
+        } else {
+            img.style.display = 'none';
+            details.style.display = 'block';
+            cardElement.classList.remove('show-image');
+        }
+    }
+</script>
+{% endblock %}
+
+

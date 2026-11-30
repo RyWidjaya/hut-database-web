@@ -1,0 +1,13 @@
+body, html {
+    height: 100%;
+    margin: 0;
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+.container {
+    padding-bottom: 10px; /* Ensure there's enough padding to prevent content from pushing the page */
+}
+
+.alert {
+    margin-bottom: 1rem; /* Space below the alert to prevent layout shifts */
+}

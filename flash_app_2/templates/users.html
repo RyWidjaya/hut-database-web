@@ -1,0 +1,108 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-white">Leaderboard - All Time</h2>
+
+    <!-- Player Search Bar -->
+    <form class="d-flex justify-content-center mb-4" action="{{ url_for('show_all_players') }}" method="GET">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search Player" aria-label="Search" value="{{ request.args.get('search', '') }}">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover custom-table">
+            <thead>
+                <tr class="table-header">
+                    <th>Ranking</th>
+                    <th>Player Name</th>
+                    <th>Points</th>
+                    <th>Games</th>
+                    <th>Win %</th>
+                    <th>Wins</th>
+                    <th>Loss</th>
+                    <th>Win Streak</th>
+                    <th>Tournaments Won</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if players %}
+                {% for player in players %}
+                <tr>
+                    <td>{{ player['Ranking'] }}</td>
+                    <td>{{ player['Player Name'] }}</td>
+                    <td>{{ player['Points'] }}</td>
+                    <td>{{ player['Win'] | int + player['Loss'] | int}}</td>
+                    <td>{{ player['Win %'] }}</td>
+                    <td>{{ player['Win'] }}</td>
+                    <td>{{ player['Loss'] }}</td>
+                    <td>{{ player['Win Streak'] }}</td>
+                    <td>{{ player['Tournaments Won'] }}</td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="9" class="text-center">No player found</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+    }
+
+    .custom-table {
+        background-color: #00b4db;
+        background-image: linear-gradient(to right, #00b4db, #0083b0);
+        color: white;
+        border: none;
+    }
+
+    .table-header {
+        background-color: #5b86e5;
+        background-image: linear-gradient(to right, #36d1dc, #5b86e5);
+        color: white;
+        font-weight: bold;
+    }
+
+    .custom-table th, .custom-table td {
+        text-align: center;
+        padding: 12px;
+    }
+
+    .custom-table td {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .custom-table tr:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    h2 {
+        font-family: 'Arial', sans-serif;
+        background-image: linear-gradient(to right, #00b4db, #0083b0);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .form-control {
+        width: 300px;
+    }
+
+    .btn-outline-light {
+        color: white;
+        border-color: white;
+    }
+
+    .btn-outline-light:hover {
+        background-color: white;
+        color: #0083b0;
+    }
+</style>
+{% endblock %}
+

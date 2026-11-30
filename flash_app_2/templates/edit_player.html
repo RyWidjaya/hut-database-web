@@ -1,0 +1,208 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Add New Player Form -->
+    <h2 class="text-center mb-4 text-white">Add New Player</h2>
+
+    <!-- Display error message if exists -->
+    {% if error_message %}
+    <div class="alert alert-danger text-center" role="alert">
+        {{ error_message }}
+    </div>
+    {% endif %}
+
+    <form method="post" class="bg-light p-4 rounded shadow-sm">
+        <div class="form-row">
+            <!-- First Row -->
+            <div class="form-group col-md-6">
+                <label for="player_name">Player Name</label>
+                <input type="text" class="form-control form-control-sm" id="player_name" name="player_name" required>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="ranking">Ranking</label>
+                <input type="text" class="form-control form-control-sm" id="ranking" name="ranking" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <!-- Second Row -->
+            <div class="form-group col-md-6">
+                <label for="points">Points</label>
+                <input type="text" class="form-control form-control-sm" id="points" name="points" required>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="win_percentage">Win %</label>
+                <input type="text" class="form-control form-control-sm" id="win_percentage" name="win_percentage" step="0.01" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <!-- Third Row -->
+            <div class="form-group col-md-6">
+                <label for="wins">Wins</label>
+                <input type="text" class="form-control form-control-sm" id="wins" name="wins" required>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="losses">Losses</label>
+                <input type="text" class="form-control form-control-sm" id="losses" name="losses" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <!-- Fourth Row -->
+            <div class="form-group col-md-6">
+                <label for="tournaments_won">Tournaments Won</label>
+                <input type="text" class="form-control form-control-sm" id="tournaments_won" name="tournaments_won" required>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="most_points_in_tournament">Most Points in a Tournament</label>
+                <input type="text" class="form-control form-control-sm" id="most_points_in_tournament" name="most_points_in_tournament" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <!-- Fifth Row -->
+            <div class="form-group col-md-6">
+                <label for="win_streak">Win Streak</label>
+                <input type="text" class="form-control form-control-sm" id="win_streak" name="win_streak" required>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="tournament_stats_id">Tournament Stats ID</label>
+                <input type="text" class="form-control form-control-sm" id="tournament_stats_id" name="tournament_stats_id" placeholder="Enter a Valid Tournament Stats ID: {{ next_tournament_id }}" required>
+            </div>
+        </div>
+
+        <!-- Button -->
+        <button type="submit" class="btn btn-primary">Add Player</button>
+    </form>
+
+    <!-- Delete Player Form -->
+    <h2 class="text-center mt-5 mb-4 text-white">Delete Player</h2>
+
+    <!-- Display error message if exists -->
+    {% if delete_error_message %}
+    <div class="alert alert-danger text-center" role="alert">
+        {{ delete_error_message }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('delete_player') }}" class="bg-light p-4 rounded shadow-sm">
+        <div class="form-group">
+            <label for="delete_player_name">Player Name</label>
+            <input type="text" class="form-control form-control-sm" id="delete_player_name" name="delete_player_name" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete Player</button>
+    </form>
+
+    <!-- Update Player Stats Form -->
+    <h2 class="text-center mt-5 mb-4 text-white">Update Player Stats</h2>
+
+    <!-- Display update player error message if exists -->
+    {% if update_error_message %}
+    <div class="alert alert-danger text-center" role="alert">
+        {{ update_error_message }}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('update_player_stats_page') }}" class="bg-light p-4 rounded shadow-sm">
+        <div class="form-group">
+            <label for="player_name">Player Name</label>
+            <input type="text" class="form-control form-control-sm" id="player_name" name="player_name" required>
+        </div>
+        <div class="form-group">
+            <label for="field_to_update">Field to Update</label>
+            <select class="form-control form-control-sm" id="field_to_update" name="field_to_update" required>
+                <option value="ranking">Ranking</option>
+                <option value="points">Points</option>
+                <option value="win_percentage">Win %</option>
+                <option value="wins">Wins</option>
+                <option value="losses">Losses</option>
+                <option value="tournaments_won">Tournaments Won</option>
+                <option value="most_points_in_tournament">Most Points in a Tournament</option>
+                <option value="win_streak">Win Streak</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="new_value">New Value</label>
+            <input type="text" class="form-control form-control-sm" id="new_value" name="new_value" step="0.01" required>
+        </div>
+        <button type="submit" class="btn btn-warning">Update Player Stats</button>
+    </form>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container {
+        flex: 1; /* Make sure the container stretches to fill available space */
+    }
+
+    h2 {
+        font-family: 'Arial', sans-serif;
+        background-image: linear-gradient(to right, #00b4db, #0083b0);
+        color: white;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .form-control {
+        width: 100%;
+    }
+
+    .form-control-sm {
+        font-size: 0.875rem;
+        padding: 0.25rem 0.5rem;
+        line-height: 1.5;
+        border-radius: 0.2rem;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+        border-color: #004085;
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+        border-color: #bd2130;
+    }
+
+    .btn-warning {
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+    .btn-warning:hover {
+        background-color: #e0a800;
+        border-color: #d39e00;
+    }
+
+    .bg-light {
+        background-color: #f8f9fa !important;
+    }
+
+    /* Add extra padding to the bottom of the form */
+    form {
+        margin-bottom: 50px; /* Adjust this value as needed */
+    }
+
+    /* Ensure the background fills the space below the form */
+    .container {
+        padding-bottom: 10px; /* Add enough padding to show blue background */
+    }
+</style>
+{% endblock %}
+
+
+
