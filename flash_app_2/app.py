@@ -399,7 +399,5 @@ def delete_card_page():
 def teardown(exception):
     close_connection(exception)
 
-app.config["TESTING"] = True
-
 if __name__ == '__main__':
     app.run(debug=True)
