@@ -11,6 +11,20 @@ Originally built in **2024** as a side project (one of my first web app projects
 - **Cards (`/cards`, `/add_card`, `/update_card`, `/delete_card`)** — Browse cards with rarity artwork, upload new card PNGs, and edit/delete cards.
 - **Unit Tests** — `unittest` suite in `flash_app_2/test_app.py`.
 
+## Screenshots
+
+### Home
+![Home](docs/screenshots/home.png)
+
+### Players Leaderboard
+![Players Leaderboard](docs/screenshots/players.png)
+
+### Cards Gallery
+![Cards Gallery](docs/screenshots/cards.png)
+
+### Database Statistics
+![Database Statistics](docs/screenshots/stats.png)
+
 ## Running Locally
 
 ```bash
